@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Listing</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    select { margin: 10px; padding: 5px; }
+    .product { border: 1px solid #ccc; padding: 10px; margin: 10px 0; }
+  </style>
+</head>
+<body>
+  <h2>Product Listing</h2>
+  <label>Filter by Category:</label>
+  <select id="categoryFilter" onchange="filterProducts()">
+    <option value="all">All</option>
+    <option value="electronics">Electronics</option>
+    <option value="clothing">Clothing</option>
+  </select>
+
+  <label>Sort by Price:</label>
+  <select id="sortOption" onchange="filterProducts()">
+    <option value="asc">Low to High</option>
+    <option value="desc">High to Low</option>
+  </select>
+
+  <div id="products"></div>
+
+  <script>
+    const products = [
+      { name: 'Laptop', category: 'electronics', price: 1200 },
+      { name: 'Shirt', category: 'clothing', price: 25 },
+      { name: 'Phone', category: 'electronics', price: 800 },
+      { name: 'Jeans', category: 'clothing', price: 50 }
+    ];
+
+    function filterProducts() {
+      let category = document.getElementById('categoryFilter').value;
+      let sortOption = document.getElementById('sortOption').value;
+
+      let filtered = products.filter(p => category === 'all' || p.category === category);
+      filtered.sort((a,b) => sortOption === 'asc' ? a.price - b.price : b.price - a.price);
+      
+      displayProducts(filtered);
+    }
+
+    function displayProducts(list) {
+      const container = document.getElementById('products');
+      container.innerHTML = '';
+      list.forEach(p => {
+        container.innerHTML += <div class="product"><h3>${p.name}</h3><p>Category: ${p.category}</p><p>Price: $${p.price}</p></div>;
+      });
+    }
+
+    filterProducts();
+  </script>
+</body>
+</html>

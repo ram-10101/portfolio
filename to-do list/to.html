@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List</title>
+  <style>
+    body { font-family: Arial; padding: 20px; background: #f4f4f4; }
+    #taskInput { padding: 10px; width: 70%; }
+    button { padding: 10px; }
+    li { background: white; margin: 5px 0; padding: 10px; list-style: none; }
+  </style>
+</head>
+<body>
+  <h2>My To-Do List</h2>
+  <input type="text" id="taskInput" placeholder="Add a new task">
+  <button onclick="addTask()">Add</button>
+  <ul id="taskList"></ul>
+
+  <script>
+    const taskList = document.getElementById('taskList');
+    const savedTasks = JSON.parse(localStorage.getItem('tasks')) || [];
+    
+    function renderTasks() {
+      taskList.innerHTML = '';
+      savedTasks.forEach((task, index) => {
+        const li = document.createElement('li');
+        li.textContent = task;
+        li.onclick = () => { savedTasks.splice(index,1); saveTasks(); };
+        taskList.appendChild(li);
+      });
+    }
+    
+    function addTask() {
+      const taskInput = document.getElementById('taskInput');
+      if(taskInput.value.trim()) {
+        savedTasks.push(taskInput.value.trim());
+        saveTasks();
+        taskInput.value = '';
+      }
+    }
+    
+    function saveTasks() {
+      localStorage.setItem('tasks', JSON.stringify(savedTasks));
+      renderTasks();
+    }
+    
+    renderTasks();
+  </script>
+</body>
+</html>
